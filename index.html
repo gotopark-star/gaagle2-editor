@@ -3,117 +3,134 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>웹소설 편집 도우미</title>
+  <title>천마신승 편집 도우미 _박가현</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div class="app">
-    <header class="hero">
-      <div class="hero-copy">
-        <span class="eyebrow">웹소설 편집 도구</span>
-        <h1>천마신승 편집 도우미</h1>
-        <p>원고를 빠르게 분석하고 편집 포인트를 한눈에 확인하세요.</p>
-      </div>
-      <div class="hero-panel">
-        <p>원고 분석 · 반복 단어 · 캐릭터 사전 · 금칙어 검사 · 수정 요약</p>
-      </div>
+    <header id="resultHeader" class="result-header hidden">
+      <button id="returnHomeBtn" class="logo-button" type="button">
+        <h1 class="gaagle-logo gaagle-logo-small">
+          <span class="logo-blue">G</span>
+          <span class="logo-red">a</span>
+          <span class="logo-yellow">a</span>
+          <span class="logo-blue">g</span>
+          <span class="logo-green">l</span>
+          <span class="logo-red">e</span>
+        </h1>
+      </button>
     </header>
+    <main>
+      <section class="landing">
+        <div class="landing-container">
+          <h1 class="gaagle-logo">
+            <span class="logo-blue">G</span>
+            <span class="logo-red">a</span>
+            <span class="logo-yellow">a</span>
+            <span class="logo-blue">g</span>
+            <span class="logo-green">l</span>
+            <span class="logo-red">e</span>
+          </h1>
 
-    <main class="dashboard-grid">
-      <section class="card wide">
-        <h2>원고 입력</h2>
-        <textarea id="manuscript" placeholder="웹소설 원고 입력란"></textarea>
-        <button id="analyzeBtn" class="primary">분석하기</button>
-      </section>
+          <textarea id="manuscript" class="landing-input" placeholder="원고 입력"></textarea>
 
-<section class="card">
-  <h2>편집 난이도</h2>
-
-  <div id="healthStatus">분석 전</div>
-
-  <div class="difficultyLegend">
-    기준: 긴 문장, 반복 단어, 금칙어, 문장부호를 종합 고려<br>
-    🟢 낮음 · 🟡 보통 · 🟠 높음 · 🔴 매우 높음
-  </div>
-
-  <h3>주요 원인</h3>
-  <ul id="healthSummary"></ul>
-</section>
-<section class="card">
-  <h2>수정 필요 문장 통합</h2>
-  <ul id="issueList"></ul>
-</section>
-      <section class="card">
-        <h2>반복 단어 제외 목록</h2>
-        <input id="excludeSearchInput" placeholder="검색" />
-        <div class="row">
-          <input id="excludeInput" placeholder="입력란" />
-          <button id="addExcludeBtn" class="primary">추가</button>
+          <button id="analyzeBtn" class="primary landing-button">분석하기</button>
+          <p id="landingMessage" class="landing-message"></p>
         </div>
-        <ul id="excludeList"></ul>
       </section>
 
-      <section class="card">
-        <h2>반복되는 단어</h2>
-        <ul id="wordList"></ul>
+      <section id="dashboard" class="dashboard-grid hidden">
+        <section class="card">
+          <h2>편집 난이도</h2>
+
+          <div id="healthStatus">분석 전</div>
+
+          <h3 style="margin-top: 16px; margin-bottom: 8px; font-size: 0.95rem; color: #475569;">주요 원인</h3>
+          <ul id="healthSummary"></ul>
+        </section>
+
+        <section class="card">
+          <h2>수정 필요 문장 통합</h2>
+          <ul id="issueList"></ul>
+        </section>
+
+        <section class="card">
+          <h2>반복 단어 제외 목록</h2>
+          <input id="excludeSearchInput" placeholder="검색" />
+          <div class="row">
+            <input id="excludeInput" placeholder="입력란" />
+            <button id="addExcludeBtn" class="primary">추가</button>
+          </div>
+          <ul id="excludeList"></ul>
+        </section>
+
+        <section class="card">
+          <h2>반복되는 단어</h2>
+          <ul id="wordList"></ul>
+        </section>
+
+        <section class="card">
+          <h2>캐릭터 사전</h2>
+          <input id="characterSearchInput" placeholder="캐릭터 이름/별칭 검색" />
+          <input id="affiliationSearchInput" placeholder="소속 검색 예: 마교" />
+          <button id="openCharacterBtn" class="primary">캐릭터 추가</button>
+          <ul id="characterList"></ul>
+        </section>
+
+        <section class="card">
+          <h2>긴 문장 검사</h2>
+          <div class="row">
+            <input id="longSentenceLimit" type="number" value="60" />
+            <span>자 이상</span>
+          </div>
+          <ul id="longSentenceList"></ul>
+        </section>
+
+        <section class="card">
+          <h2>금칙어 검사</h2>
+          <div class="row">
+            <input id="forbiddenInput" placeholder="예: 문득" />
+            <button id="addForbiddenBtn" class="primary">추가</button>
+          </div>
+          <ul id="forbiddenList"></ul>
+          <h3>금칙어 발견 문장</h3>
+          <ul id="forbiddenResultList"></ul>
+        </section>
+
+        <section class="card">
+          <div class="card-heading">
+            <h2>편집자 메모</h2>
+            <button id="clearMemoBtn" class="secondary small">초기화</button>
+          </div>
+          <textarea id="editorMemo" placeholder="편집 메모."></textarea>
+        </section>
+
+        <section class="card wide">
+          <div class="prompt-header">
+            <h2>GPT 편집 프롬프트 생성기</h2>
+            <button id="togglePromptBtn" class="toggle-prompt-btn" title="접기/펼치기">▼</button>
+          </div>
+
+          <div class="row gap-small">
+            <button id="generatePromptBtn" class="primary">
+              프롬프트 생성
+            </button>
+            <button id="copyPromptBtn" class="secondary">
+              복사
+            </button>
+            <button id="openChatGPTBtn" class="secondary">
+              ChatGPT 열기
+            </button>
+          </div>
+
+          <div id="promptOutputContainer" class="prompt-output-container collapsed">
+            <textarea
+              id="generatedPrompt"
+              placeholder="생성된 프롬프트가 여기에 표시됩니다."
+            ></textarea>
+          </div>
+        </section>
       </section>
-
-      <section class="card">
-  <h2>캐릭터 사전</h2>
-  <input id="characterSearchInput" placeholder="캐릭터 이름/별칭 검색" />
-  <input id="affiliationSearchInput" placeholder="소속 검색 예: 마교" />
-  <button id="openCharacterBtn" class="primary">캐릭터 추가</button>
-  <ul id="characterList"></ul>
-</section>
-
-      <section class="card">
-  <h2>긴 문장 검사</h2>
-  <div class="row">
-    <input id="longSentenceLimit" type="number" value="60" />
-    <span>자 이상</span>
-  </div>
-  <ul id="longSentenceList"></ul>
-</section>
-
-<section class="card">
-  <h2>금칙어 검사</h2>
-  <div class="row">
-    <input id="forbiddenInput" placeholder="예: 문득" />
-    <button id="addForbiddenBtn" class="primary">추가</button>
-  </div>
-  <ul id="forbiddenList"></ul>
-  <h3>금칙어 발견 문장</h3>
-  <ul id="forbiddenResultList"></ul>
-</section>
-
-<section class="card">
-  <div class="card-heading">
-    <h2>편집자 메모</h2>
-    <button id="clearMemoBtn" class="secondary small">초기화</button>
-  </div>
-  <textarea id="editorMemo" placeholder="편집 메모."></textarea>
-</section>
-
-    <section class="card wide">
-  <h2>GPT 편집 프롬프트 생성기</h2>
-
-  <div class="row gap-small">
-    <button id="generatePromptBtn" class="primary">
-      프롬프트 생성
-    </button>
-    <button id="copyPromptBtn" class="secondary">
-      복사
-    </button>
-    <button id="openChatGPTBtn" class="secondary">
-      ChatGPT 열기
-    </button>
-  </div>
-
-  <textarea
-    id="generatedPrompt"
-    placeholder="생성된 프롬프트가 여기에 표시됩니다."
-  ></textarea>
-</section>
     </main>
   </div>
 

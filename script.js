@@ -20,8 +20,19 @@ const generatedPrompt =
 const copyPromptBtn =
   document.getElementById("copyPromptBtn");
 
+const togglePromptBtn = 
+  document.getElementById("togglePromptBtn");
+
+const promptOutputContainer = 
+  document.getElementById("promptOutputContainer");
+
 const manuscript = document.getElementById("manuscript");
 const analyzeBtn = document.getElementById("analyzeBtn");
+const landingMessage = document.getElementById("landingMessage");
+const dashboard = document.getElementById("dashboard");
+const resultHeader = document.getElementById("resultHeader");
+const returnHomeBtn = document.getElementById("returnHomeBtn");
+const landingSection = document.querySelector(".landing");
 
 const wordList = document.getElementById("wordList");
 
@@ -82,20 +93,48 @@ clearMemoBtn.addEventListener("click", () => {
   localStorage.removeItem("editorMemo");
 });
 
+togglePromptBtn.addEventListener("click", () => {
+  togglePromptOutput();
+});
+
+function togglePromptOutput() {
+  promptOutputContainer.classList.toggle("expanded");
+  togglePromptBtn.classList.toggle("expanded");
+}
+
+function expandPromptOutput() {
+  promptOutputContainer.classList.add("expanded");
+  togglePromptBtn.classList.add("expanded");
+}
+
+function collapsePromptOutput() {
+  promptOutputContainer.classList.remove("expanded");
+  togglePromptBtn.classList.remove("expanded");
+}
+
 analyzeBtn.addEventListener("click", () => {
   const text = manuscript.value.trim();
 
   if (!text) {
-    alert("원고를 붙여넣어 주세요.");
+    landingMessage.textContent = "원고를 입력해주세요.";
     return;
   }
 
- analyzeRepeatedWords(text);
-analyzeLongSentences(text);
-analyzeForbiddenWords(text);
+  landingMessage.textContent = "";
+  landingSection.classList.add("hidden");
+  resultHeader.classList.remove("hidden");
+  dashboard.classList.remove("hidden");
 
-collectIssueSentences();
-updateHealthDashboard();
+  analyzeRepeatedWords(text);
+  analyzeLongSentences(text);
+  analyzeForbiddenWords(text);
+
+  collectIssueSentences();
+  updateHealthDashboard();
+});
+
+returnHomeBtn.addEventListener("click", () => {
+  location.reload();
 });
 
 function collectIssueSentences() {
@@ -197,25 +236,28 @@ function updateHealthDashboard() {
 
   const reasons = [];
 
-if (longCount > 0) {
-  reasons.push(`긴 문장 ${longCount}건`);
-}
+  if (longCount > 0) {
+    reasons.push(`긴 문장 ${longCount}건`);
+  }
 
-if (repeatedCount > 0) {
-  reasons.push(`반복 단어 ${repeatedCount}건`);
-}
+  if (repeatedCount > 0) {
+    reasons.push(`반복 단어 ${repeatedCount}건`);
+  }
 
-if (forbiddenCount > 0) {
-  reasons.push(`금칙어 ${forbiddenCount}건`);
-}
+  if (forbiddenCount > 0) {
+    reasons.push(`금칙어 ${forbiddenCount}건`);
+  }
 
-if (punctuationCount > 0) {
-  reasons.push(`문장부호 ${punctuationCount}건`);
-}
+  if (punctuationCount > 0) {
+    reasons.push(`문장부호 ${punctuationCount}건`);
+  }
 
-healthSummary.innerHTML = reasons.length > 0
-  ? reasons.map(reason => `<li>${reason}</li>`).join("")
-  : "<li class=\"empty-message\">아직 주요 원인이 없습니다.</li>";
+  if (reasons.length > 0) {
+    const healthSummaryElement = document.getElementById("healthSummary");
+    if (healthSummaryElement) {
+      healthSummaryElement.innerHTML = reasons.map(reason => `<li>${reason}</li>`).join("");
+    }
+  }
 }
 
 function analyzeRepeatedWords(text) {
@@ -287,9 +329,21 @@ const words = cleanedText
     return;
   }
 
+  const maxCount = sortedWords[0][1];
+
   sortedWords.forEach(([word, count]) => {
+    const barWidth = (count / maxCount) * 100;
     const li = document.createElement("li");
-    li.textContent = `${word} : ${count}회`;
+    
+    const wordLabel = document.createElement("span");
+    wordLabel.textContent = `${word} : ${count}회`;
+    li.appendChild(wordLabel);
+    
+    const bar = document.createElement("span");
+    bar.className = "word-bar";
+    bar.style.width = barWidth + "%";
+    li.appendChild(bar);
+    
     wordList.appendChild(li);
   });
 }
@@ -424,15 +478,33 @@ function renderCharacters() {
     const originalIndex = characters.indexOf(character);
 
     const li = document.createElement("li");
-    li.innerHTML = `
-      <strong>${character.name}</strong><br>
+    li.className = "character-item";
+    li.setAttribute("data-index", originalIndex);
+    
+    const header = document.createElement("button");
+    header.className = "character-accordion-header";
+    header.textContent = character.name;
+    
+    const content = document.createElement("div");
+    content.className = "character-accordion-content";
+    content.innerHTML = `
       <small>소속: ${character.affiliation || "없음"}</small><br>
       <small>별칭: ${character.alias || "없음"}</small><br>
-      ${character.feature}<br>
-      <button onclick="editCharacter(${originalIndex})">수정</button>
-      <button onclick="deleteCharacter(${originalIndex})">삭제</button>
+      <small>${character.feature}</small>
+      <div class="character-action-buttons" style="margin-top: 8px;">
+        <button class="tag-close-button" onclick="editCharacter(${originalIndex})">수정</button>
+        <button class="tag-close-button" onclick="deleteCharacter(${originalIndex})">삭제</button>
+      </div>
     `;
-
+    
+    header.addEventListener("click", (e) => {
+      e.preventDefault();
+      header.classList.toggle("expanded");
+      content.classList.toggle("expanded");
+    });
+    
+    li.appendChild(header);
+    li.appendChild(content);
     characterList.appendChild(li);
   });
 }
@@ -703,6 +775,7 @@ ${manuscriptText}
 `;
 
   generatedPrompt.value = prompt;
+  expandPromptOutput();
 }
 
 openChatGPTBtn.addEventListener("click", () => {
