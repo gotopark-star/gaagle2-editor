@@ -47,7 +47,8 @@ const affiliationSearchInput =
 const characterAffiliation =
   document.getElementById("characterAffiliation");
 
-  const healthStatus = document.getElementById("healthStatus");
+const clearMemoBtn = document.getElementById("clearMemoBtn");
+const healthStatus = document.getElementById("healthStatus");
 const healthSummary = document.getElementById("healthSummary");
 const issueList = document.getElementById("issueList");
 
@@ -59,7 +60,8 @@ let excludeWords = JSON.parse(localStorage.getItem("excludeWords")) || [
 ];
 
 let forbiddenWords = JSON.parse(localStorage.getItem("forbiddenWords")) || [];
-editorMemo.value = localStorage.getItem("editorMemo") || "";
+const savedEditorMemo = localStorage.getItem("editorMemo") || "";
+editorMemo.value = savedEditorMemo;
 
 renderForbiddenWords();
 
@@ -67,6 +69,18 @@ let characters = JSON.parse(localStorage.getItem("characters")) || [];
 
 renderExcludeWords();
 renderCharacters();
+
+editorMemo.addEventListener("input", () => {
+  localStorage.setItem("editorMemo", editorMemo.value);
+});
+
+clearMemoBtn.addEventListener("click", () => {
+  const confirmed = confirm("편집자 메모를 초기화하시겠습니까?");
+  if (!confirmed) return;
+
+  editorMemo.value = "";
+  localStorage.removeItem("editorMemo");
+});
 
 analyzeBtn.addEventListener("click", () => {
   const text = manuscript.value.trim();
@@ -113,7 +127,7 @@ quoteMatches.forEach(quote => {
 });
 
   if (issues.length === 0) {
-    issueList.innerHTML = "<li>수정 필요 문장이 없습니다.</li>";
+    issueList.innerHTML = "<li class=\"empty-message\">수정 필요 문장이 없습니다.</li>";
     return;
   }
 
@@ -201,7 +215,7 @@ if (punctuationCount > 0) {
 
 healthSummary.innerHTML = reasons.length > 0
   ? reasons.map(reason => `<li>${reason}</li>`).join("")
-  : "<li>아직 주요 원인이 없습니다.</li>";
+  : "<li class=\"empty-message\">아직 주요 원인이 없습니다.</li>";
 }
 
 function analyzeRepeatedWords(text) {
@@ -269,7 +283,7 @@ const words = cleanedText
     .slice(0, 20);
 
   if (sortedWords.length === 0) {
-    wordList.innerHTML = "<li>반복 단어가 뚜렷하게 발견되지 않았습니다.</li>";
+    wordList.innerHTML = "<li class=\"empty-message\">반복 단어가 뚜렷하게 발견되지 않았습니다.</li>";
     return;
   }
 
@@ -304,7 +318,7 @@ function renderExcludeWords() {
   });
 
   if (filteredWords.length === 0) {
-    excludeList.innerHTML = "<li>검색 결과가 없습니다.</li>";
+    excludeList.innerHTML = "<li class=\"empty-message\">검색 결과가 없습니다.</li>";
     return;
   }
 
@@ -402,7 +416,7 @@ function renderCharacters() {
   });
 
   if (filteredCharacters.length === 0) {
-    characterList.innerHTML = "<li>검색 결과가 없습니다.</li>";
+    characterList.innerHTML = "<li class=\"empty-message\">검색 결과가 없습니다.</li>";
     return;
   }
 
@@ -508,7 +522,7 @@ function analyzeLongSentences(text) {
   });
 
   if (longSentences.length === 0) {
-    longSentenceList.innerHTML = "<li>긴 문장이 발견되지 않았습니다.</li>";
+    longSentenceList.innerHTML = "<li class=\"empty-message\">긴 문장이 발견되지 않았습니다.</li>";
     return;
   }
 
@@ -538,7 +552,7 @@ function renderForbiddenWords() {
   forbiddenList.innerHTML = "";
 
   if (forbiddenWords.length === 0) {
-    forbiddenList.innerHTML = "<li>등록된 금칙어가 없습니다.</li>";
+    forbiddenList.innerHTML = "<li class=\"empty-message\">등록된 금칙어가 없습니다.</li>";
     return;
   }
 
@@ -562,7 +576,7 @@ function analyzeForbiddenWords(text) {
   forbiddenResultList.innerHTML = "";
 
   if (forbiddenWords.length === 0) {
-    forbiddenResultList.innerHTML = "<li>금칙어를 먼저 등록해 주세요.</li>";
+    forbiddenResultList.innerHTML = "<li class=\"empty-message\">금칙어를 먼저 등록해 주세요.</li>";
     return;
   }
 
@@ -581,7 +595,7 @@ function analyzeForbiddenWords(text) {
   });
 
   if (results.length === 0) {
-    forbiddenResultList.innerHTML = "<li>금칙어가 발견되지 않았습니다.</li>";
+    forbiddenResultList.innerHTML = "<li class=\"empty-message\">금칙어가 발견되지 않았습니다.</li>";
     return;
   }
 
