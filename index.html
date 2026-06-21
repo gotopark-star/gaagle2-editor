@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>웹소설 편집 도우미</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>천마신승 편집 도우미</h1>
+      <p>원고 분석 · 반복 단어 · 캐릭터 사전 · 회차 요약</p>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>원고 입력</h2>
+        <textarea id="manuscript" placeholder="웹소설 원고 입력란"></textarea>
+        <button id="analyzeBtn">분석하기</button>
+      </section>
+
+<section class="card">
+  <h2>편집 난이도</h2>
+
+  <div id="healthStatus">분석 전</div>
+
+  <div class="difficultyLegend">
+    기준: 긴 문장, 반복 단어, 금칙어, 문장부호를 종합 고려<br>
+    🟢 낮음 · 🟡 보통 · 🟠 높음 · 🔴 매우 높음
+  </div>
+
+  <h3>주요 원인</h3>
+  <ul id="healthSummary"></ul>
+</section>
+<section class="card">
+  <h2>수정 필요 문장 통합</h2>
+  <ul id="issueList"></ul>
+</section>
+      <section class="card">
+        <h2>반복 단어 제외 목록</h2>
+        <input id="excludeSearchInput" placeholder="검색" />
+        <div class="row">
+          <input id="excludeInput" placeholder="입력란" />
+          <button id="addExcludeBtn">추가</button>
+        </div>
+        <ul id="excludeList"></ul>
+      </section>
+
+      <section class="card">
+        <h2>반복되는 단어</h2>
+        <ul id="wordList"></ul>
+      </section>
+
+      <section class="card">
+  <h2>캐릭터 사전</h2>
+  <input id="characterSearchInput" placeholder="캐릭터 이름/별칭 검색" />
+  <input id="affiliationSearchInput" placeholder="소속 검색 예: 마교" />
+  <button id="openCharacterBtn">캐릭터 추가</button>
+  <ul id="characterList"></ul>
+</section>
+
+      <section class="card">
+  <h2>긴 문장 검사</h2>
+  <div class="row">
+    <input id="longSentenceLimit" type="number" value="60" />
+    <span>자 이상</span>
+  </div>
+  <ul id="longSentenceList"></ul>
+</section>
+
+<section class="card">
+  <h2>금칙어 검사</h2>
+  <div class="row">
+    <input id="forbiddenInput" placeholder="예: 문득" />
+    <button id="addForbiddenBtn">추가</button>
+  </div>
+  <ul id="forbiddenList"></ul>
+  <h3>금칙어 발견 문장</h3>
+  <ul id="forbiddenResultList"></ul>
+</section>
+
+<section class="card">
+  <h2>편집자 메모</h2>
+  <textarea id="editorMemo" placeholder="편집 메모."></textarea>
+</section>
+
+    <section class="card">
+  <h2>GPT 편집 프롬프트 생성기</h2>
+
+  <button id="generatePromptBtn">
+    프롬프트 생성
+  </button>
+
+  <textarea
+    id="generatedPrompt"
+    placeholder="생성된 프롬프트가 여기에 표시됩니다."
+  ></textarea>
+
+  <button id="copyPromptBtn">
+    복사
+  </button>
+  <button id="openChatGPTBtn">
+  ChatGPT 열기
+</button>
+</section>
+    </main>
+  </div>
+
+  <div id="characterModal" class="modal hidden">
+  <div class="modal-content">
+    <h2 id="modalTitle">캐릭터 추가</h2>
+      <input id="characterName" placeholder="캐릭터 이름" />
+      <input
+  id="characterAlias"
+  placeholder="별칭, 호칭" />
+  <input
+  id="characterAffiliation"
+  placeholder="소속 예: 마교"
+/>
+      <textarea id="characterFeature" placeholder="캐릭터 특징"></textarea>
+      <div class="row">
+        <button id="saveCharacterBtn">저장</button>
+        <button id="closeModalBtn" class="gray">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
