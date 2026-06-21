@@ -332,7 +332,7 @@ const words = cleanedText
   const maxCount = sortedWords[0][1];
 
   sortedWords.forEach(([word, count]) => {
-    const barWidth = (count / maxCount) * 100;
+    const barWidth = Math.pow(count / maxCount, 2.5) * 220;
     const li = document.createElement("li");
     
     const wordLabel = document.createElement("span");
@@ -341,7 +341,7 @@ const words = cleanedText
     
     const bar = document.createElement("span");
     bar.className = "word-bar";
-    bar.style.width = barWidth + "%";
+    bar.style.width = barWidth + "px";
     li.appendChild(bar);
     
     wordList.appendChild(li);
